@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b13g3upijr6o8"]
+
+[ext_resource type="Script" uid="uid://2irbmjd50tu7" path="res://main.gd" id="1_pyidc"]
+[ext_resource type="PackedScene" uid="uid://cuvlixu3bbrtx" path="res://add.tscn" id="2_pyidc"]
+
+[node name="Root" type="Control" unique_id=737635561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main" type="VBoxContainer" parent="." unique_id=1621765496 node_paths=PackedStringArray("tree")]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pyidc")
+tree = NodePath("Tree")
+AddScene = ExtResource("2_pyidc")
+
+[node name="HSplitContainer" type="HBoxContainer" parent="Main" unique_id=1497841212]
+layout_mode = 2
+
+[node name="Add" type="Button" parent="Main/HSplitContainer" unique_id=1133014198]
+layout_mode = 2
+text = "Add"
+
+[node name="Tree" type="Tree" parent="Main" unique_id=329598667]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+hide_root = true
+select_mode = 1
+
+[connection signal="button_down" from="Main/HSplitContainer/Add" to="Main" method="_on_add_button_down"]
